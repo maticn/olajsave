@@ -49,7 +49,7 @@ const HTML_TAGS = [
 
 /** Every file of the repository must match one of these. vendor/ is checked by checksum instead. */
 const LAYOUT = [
-  /^(index\.html|\.nojekyll|\.gitignore|\.gitattributes|README\.md|LICENSE|package\.json)$/,
+  /^(index\.html|\.nojekyll|\.gitignore|\.gitattributes|README\.md|LICENSE|CNAME|package\.json)$/,
   /^js\/([a-z-]+\/)*[a-z-]+\.js$/,
   /^assets\/css\/[a-z-]+\.css$/,
   /^assets\/fonts\/[\w-]+\.(woff2|txt)$/,
