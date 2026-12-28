@@ -1,0 +1,2 @@
+# Checksums of vendor/ are checked by the tests, so the files must never be converted.
+vendor/** -text

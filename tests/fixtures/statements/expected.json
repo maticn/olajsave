@@ -1,0 +1,114 @@
+{
+  "a-2026.pdf": {
+    "year": 2026,
+    "totals": {"income":33127.06,"contributions":7629.18,"prepayment":2460.12},
+    "rows": [
+      {"code":"1101","income":28456.32,"exempt":null,"costs":null,"contributions":7040.13,"prepayment":2312.45},
+      {"code":"1102","income":1200,"exempt":null,"costs":null,"contributions":277.2,"prepayment":147.67},
+      {"code":"1103","income":1481.88,"exempt":null,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1104","income":null,"exempt":2300.5,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1111","income":1350,"exempt":null,"costs":null,"contributions":311.85,"prepayment":0},
+      {"code":"1112","income":638.86,"exempt":null,"costs":null,"contributions":null,"prepayment":null}
+    ]
+  },
+  "b-2026.pdf": {
+    "year": 2026,
+    "totals": {"income":37830.68,"contributions":8724.36,"prepayment":3318.27},
+    "rows": [
+      {"code":"1101","income":34709.94,"exempt":null,"costs":0,"contributions":8493.36,"prepayment":3318.27},
+      {"code":"1103","income":1481.88,"exempt":null,"costs":0,"contributions":0,"prepayment":0},
+      {"code":"1111","income":1000,"exempt":null,"costs":0,"contributions":231,"prepayment":0},
+      {"code":"1112","income":638.86,"exempt":null,"costs":0,"contributions":0,"prepayment":0}
+    ]
+  },
+  "c-2025.pdf": {
+    "year": 2025,
+    "totals": {"income":38209.22,"contributions":8739.08,"prepayment":3202.21},
+    "rows": [
+      {"code":"1101","income":31845.27,"exempt":null,"costs":null,"contributions":7615.02,"prepayment":2987.31},
+      {"code":"1103","income":1277.72,"exempt":null,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1108","income":4105.83,"exempt":null,"costs":null,"contributions":907.39,"prepayment":214.9},
+      {"code":"1111","income":980.4,"exempt":null,"costs":null,"contributions":216.67,"prepayment":null}
+    ]
+  },
+  "c-2025-plain.pdf": {
+    "year": 2025,
+    "totals": {"income":37500,"contributions":8662.5,"prepayment":3661.81},
+    "rows": [
+      {"code":"1101","income":36000,"exempt":null,"costs":null,"contributions":8316,"prepayment":3414.44},
+      {"code":"1109","income":1500,"exempt":null,"costs":null,"contributions":346.5,"prepayment":247.37}
+    ]
+  },
+  "a-2026-scan.png": {
+    "year": 2026,
+    "totals": {"income":33127.06,"contributions":7629.18,"prepayment":2460.12},
+    "rows": [
+      {"code":"1101","income":28456.32,"exempt":null,"costs":null,"contributions":7040.13,"prepayment":2312.45},
+      {"code":"1102","income":1200,"exempt":null,"costs":null,"contributions":277.2,"prepayment":147.67},
+      {"code":"1103","income":1481.88,"exempt":null,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1104","income":null,"exempt":2300.5,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1111","income":1350,"exempt":null,"costs":null,"contributions":311.85,"prepayment":0},
+      {"code":"1112","income":638.86,"exempt":null,"costs":null,"contributions":null,"prepayment":null}
+    ]
+  },
+  "b-2026-page1-scan.png": {
+    "year": 2026,
+    "totals": {"income":37830.68,"contributions":8724.36,"prepayment":3318.27},
+    "rows": [
+      {"code":"1101","income":34709.94,"exempt":null,"costs":0,"contributions":8493.36,"prepayment":3318.27},
+      {"code":"1103","income":1481.88,"exempt":null,"costs":0,"contributions":0,"prepayment":0},
+      {"code":"1111","income":1000,"exempt":null,"costs":0,"contributions":231,"prepayment":0},
+      {"code":"1112","income":638.86,"exempt":null,"costs":0,"contributions":0,"prepayment":0}
+    ]
+  },
+  "c-2025-scan.webp": {
+    "year": 2025,
+    "totals": {"income":38209.22,"contributions":8739.08,"prepayment":3202.21},
+    "rows": [
+      {"code":"1101","income":31845.27,"exempt":null,"costs":null,"contributions":7615.02,"prepayment":2987.31},
+      {"code":"1103","income":1277.72,"exempt":null,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1108","income":4105.83,"exempt":null,"costs":null,"contributions":907.39,"prepayment":214.9},
+      {"code":"1111","income":980.4,"exempt":null,"costs":null,"contributions":216.67,"prepayment":null}
+    ]
+  },
+  "c-2025-plain-scan.webp": {
+    "year": 2025,
+    "totals": {"income":37500,"contributions":8662.5,"prepayment":3661.81},
+    "rows": [
+      {"code":"1101","income":36000,"exempt":null,"costs":null,"contributions":8316,"prepayment":3414.44},
+      {"code":"1109","income":1500,"exempt":null,"costs":null,"contributions":346.5,"prepayment":247.37}
+    ]
+  },
+  "a-2026-photo.jpg": {
+    "year": 2026,
+    "totals": {"income":33127.06,"contributions":7629.18,"prepayment":2460.12},
+    "rows": [
+      {"code":"1101","income":28456.32,"exempt":null,"costs":null,"contributions":7040.13,"prepayment":2312.45},
+      {"code":"1102","income":1200,"exempt":null,"costs":null,"contributions":277.2,"prepayment":147.67},
+      {"code":"1103","income":1481.88,"exempt":null,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1104","income":null,"exempt":2300.5,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1111","income":1350,"exempt":null,"costs":null,"contributions":311.85,"prepayment":0},
+      {"code":"1112","income":638.86,"exempt":null,"costs":null,"contributions":null,"prepayment":null}
+    ]
+  },
+  "b-2026-photo-low.jpg": {
+    "year": 2026,
+    "totals": {"income":37830.68,"contributions":8724.36,"prepayment":3318.27},
+    "rows": [
+      {"code":"1101","income":34709.94,"exempt":null,"costs":0,"contributions":8493.36,"prepayment":3318.27},
+      {"code":"1103","income":1481.88,"exempt":null,"costs":0,"contributions":0,"prepayment":0},
+      {"code":"1111","income":1000,"exempt":null,"costs":0,"contributions":231,"prepayment":0},
+      {"code":"1112","income":638.86,"exempt":null,"costs":0,"contributions":0,"prepayment":0}
+    ]
+  },
+  "c-2025-scan-only.pdf": {
+    "year": 2025,
+    "totals": {"income":38209.22,"contributions":8739.08,"prepayment":3202.21},
+    "rows": [
+      {"code":"1101","income":31845.27,"exempt":null,"costs":null,"contributions":7615.02,"prepayment":2987.31},
+      {"code":"1103","income":1277.72,"exempt":null,"costs":null,"contributions":null,"prepayment":null},
+      {"code":"1108","income":4105.83,"exempt":null,"costs":null,"contributions":907.39,"prepayment":214.9},
+      {"code":"1111","income":980.4,"exempt":null,"costs":null,"contributions":216.67,"prepayment":null}
+    ]
+  }
+}

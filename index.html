@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sl" translate="no">
+<head>
+  <meta charset="utf-8">
+  <!-- The browser may load and contact only the files of this very site. Workers may start only from blob: addresses,
+       because those inherit this policy; a worker started from a file would have none. Checked by tests/privacy.test.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src blob:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Automatic translation would send the page text, results included, to the translation provider. -->
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Kdo naj uveljavlja olajšavo za otroke in kdaj vložiti vlogo za porodniško. Izračun poteka v vašem brskalniku, podatki ga ne zapustijo.">
+  <title>Olajšave – izračuni za starše</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/porodniska.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main">Preskoči na vsebino</a>
+  <header class="site-header" id="site-header"></header>
+  <main class="site-main" id="main" tabindex="-1">
+    <noscript>
+      <p>Izračuni potekajo v vašem brskalniku, zato potrebujejo JavaScript. Vklopite ga v nastavitvah brskalnika in stran ponovno naložite.</p>
+    </noscript>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <div class="visually-hidden" id="live-region" role="status" aria-live="polite"></div>
+</body>
+</html>

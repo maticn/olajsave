@@ -1,0 +1,105 @@
+/* Design tokens. Use these variables everywhere; do not hard-code colours or sizes. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+1E00-1E9B, U+20A0-20AB, U+20AD-20BF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2002, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and ink */
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-sunken: #f3f0e9;
+  --ink: #1b2220;
+  --ink-muted: #56605b;
+  --border: #e3ded4;
+  --border-control: #858d88; /* >= 3:1 on --surface, for form controls */
+
+  /* Primary: deep teal */
+  --primary: #0f5f57;
+  --primary-hover: #0b4a44;
+  --on-primary: #ffffff;
+  --primary-soft: #e2efec;
+
+  /* Accent: amber, only for "najboljša izbira" */
+  --accent: #d98a1f;
+  --accent-soft: #fdf1dc;
+  --accent-ink: #774200;
+
+  /* Semantic */
+  --success: #1f6b3d;
+  --success-soft: #e4f2e8;
+  --warning: #80500a;
+  --warning-soft: #fbf0d9;
+  --danger: #b0261d;
+  --danger-soft: #fbe9e7;
+
+  /* Type */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: clamp(1.625rem, 1.3rem + 1.5vw, 2.125rem);
+  --text-figure: clamp(2.25rem, 1.8rem + 2vw, 3rem);
+
+  /* Space (4 px base) */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --touch: 2.75rem; /* 44 px */
+  --content: 65rem; /* 1040 px */
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary);
+
+  /* Kept up to date by js/app.js */
+  --topbar-h: 6rem;
+  --header-h: 9rem;
+  --strip-h: 3rem;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121715;
+    --surface: #1a211e;
+    --surface-sunken: #222b27;
+    --ink: #e9eeeb;
+    --ink-muted: #a7b2ad;
+    --border: #303b36;
+    --border-control: #75847d;
+    --primary: #6fc7b7;
+    --primary-hover: #8dd6c9;
+    --on-primary: #06231f;
+    --primary-soft: #1c3630;
+    --accent: #e9a548;
+    --accent-soft: #362a15;
+    --accent-ink: #f7cd8d;
+    --success: #83cf9d;
+    --success-soft: #1b3425;
+    --warning: #eec27a;
+    --warning-soft: #362b16;
+    --danger: #ff9f96;
+    --danger-soft: #3d211f;
+  }
+}
