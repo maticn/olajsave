@@ -5,51 +5,113 @@
 .site-header {
   position: sticky; top: calc(-1 * var(--topbar-h)); z-index: 20;
   background: var(--surface); border-bottom: 1px solid var(--border);
+  box-shadow: 0 8px 16px -16px color-mix(in srgb, var(--ink) 40%, transparent);
 }
 .site-header:focus-within { top: 0; }
 .topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s4); padding-top: var(--s2); }
-.brand { display: inline-flex; align-items: center; min-height: var(--touch); font-weight: 700; font-size: var(--text-lg); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-.brand:hover { color: var(--primary); }
-.site-nav { grid-column: 1 / -1; order: 3; display: flex; gap: var(--s5); }
-.site-nav a {
-  display: inline-flex; align-items: center; min-height: var(--touch);
-  color: var(--ink-muted); text-decoration: none; font-weight: 550; font-size: var(--text-sm); white-space: nowrap;
-  border-bottom: 2px solid transparent;
+
+/* Brand: mark, name and (when there is room) what the site is for. */
+.brand { display: inline-flex; align-items: center; justify-self: start; gap: 0.625rem; min-height: var(--touch); color: var(--ink); text-decoration: none; }
+.brand__mark {
+  position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; flex: none;
+  border-radius: 9px; background: var(--primary); color: var(--on-primary); transition: transform 0.15s ease-out;
 }
-.site-nav a:hover { color: var(--ink); }
-.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--primary); }
-.trust-strip { background: var(--primary-soft); color: var(--ink); font-size: var(--text-xs); line-height: 1.4; }
+.brand__mark::after { content: ""; position: absolute; left: 58.5%; top: 55.5%; width: 17.5%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+.brand__text { display: grid; line-height: 1.15; }
+.brand__name { font-weight: 700; font-size: var(--text-lg); letter-spacing: -0.02em; transition: color 0.12s; }
+.brand__tagline { display: none; font-size: 0.75rem; font-weight: 500; color: var(--ink-muted); }
+.brand:hover { color: var(--ink); }
+.brand:hover .brand__name { color: var(--primary); }
+.brand:hover .brand__mark { transform: rotate(-4deg) scale(1.04); }
+
+/* Navigation: pills. The current page is filled, the one under the pointer is shaded. */
+.site-nav { grid-column: 1 / -1; order: 3; display: flex; flex-wrap: wrap; gap: var(--s1); margin-inline: calc(-1 * var(--s2)); padding-block: var(--s1) var(--s2); }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: var(--touch); padding-inline: var(--s3); border-radius: 999px;
+  color: var(--ink-muted); text-decoration: none; font-weight: 600; font-size: var(--text-sm); white-space: nowrap;
+  transition: background-color 0.12s, color 0.12s;
+}
+.site-nav a:focus-visible { border-radius: 999px; }
+.site-nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.site-nav a:active { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.site-nav a[aria-current="page"] { color: var(--primary); background: var(--primary-soft); }
+.site-nav a[aria-current="page"]:hover { color: var(--primary-hover); background: color-mix(in srgb, var(--primary) 20%, var(--surface)); }
+
+/* "Izbriši vse vnose": always at hand, quiet until pointed at. */
+.topbar .btn { border-radius: 999px; font-weight: 600; }
+.topbar .btn--danger:not(:hover):not(.is-armed):not(:focus-visible) { color: var(--ink-muted); }
+
+.trust-strip { background: var(--primary-soft); color: var(--ink); font-size: var(--text-xs); line-height: 1.4; border-top: 1px solid color-mix(in srgb, var(--primary) 14%, transparent); }
 .trust-strip .wrap { display: flex; align-items: flex-start; gap: var(--s2); padding-block: var(--s2); }
 .trust-strip svg { color: var(--primary); margin-top: 0.05rem; }
 .trust-strip strong { font-weight: 600; }
+.trust-strip a { font-weight: 550; white-space: nowrap; }
 
 @media (min-width: 720px) {
   .site-header { top: 0; }
   html { scroll-padding-top: calc(var(--header-h) + var(--s4)); }
-  .topbar { grid-template-columns: auto 1fr auto; column-gap: var(--s6); padding-block: var(--s1); }
-  .site-nav { grid-column: auto; order: 0; }
-  .site-nav a { font-size: 0.9375rem; }
+  .topbar { grid-template-columns: auto 1fr auto; column-gap: var(--s5); padding-block: var(--s2); }
+  .site-nav { grid-column: auto; order: 0; margin-inline: 0; padding-block: 0; }
+  .site-nav a { font-size: 0.9375rem; min-height: 2.5rem; padding-inline: 0.875rem; }
+  .topbar .btn { min-height: 2.5rem; }
   .trust-strip { font-size: var(--text-sm); }
-  .trust-strip .wrap { align-items: center; padding-block: 0.375rem; }
+  .trust-strip .wrap { align-items: center; padding-block: 0.4375rem; }
+}
+@media (min-width: 960px) {
+  .topbar { column-gap: var(--s6); }
+  .brand__tagline { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand__mark, .brand__name, .site-nav a { transition: none; }
+  .brand:hover .brand__mark { transform: none; }
 }
 
 .site-main { flex: 1; padding-block: var(--s5) var(--s7); width: 100%; max-width: calc(var(--content) + 2 * var(--s4)); margin-inline: auto; padding-inline: var(--s4); }
 .site-footer { border-top: 1px solid var(--border); font-size: var(--text-sm); color: var(--ink-muted); }
-.site-footer .wrap { display: grid; gap: var(--s2); padding-block: var(--s5); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s5); padding-block: var(--s5); }
+.site-footer__text { display: grid; gap: var(--s2); min-width: 0; }
 .site-footer__privacy { display: flex; gap: var(--s2); color: var(--ink); font-weight: 550; }
 .site-footer__privacy svg { color: var(--primary); margin-top: 0.15rem; }
 .site-footer__meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
 
+/* Maker's signature. Orange is the Makro brand colour. The name unfolds to the right of the mark, which slides left to make room. */
+.makro {
+  --mk: var(--ink-muted); --mk-hover: #f37721;
+  display: inline-flex; align-items: center; margin-left: auto; min-height: var(--touch);
+  color: var(--mk); text-decoration: none; line-height: 1;
+}
+.makro__mark { flex: none; overflow: visible; }
+.makro__disc { fill: var(--mk); transform-origin: 22px 15px; transition: fill 0.3s, transform 0.4s; }
+.makro__m { stroke: var(--bg); }
+.makro__dot { fill: var(--mk); transition: fill 0.3s, transform 0.3s; }
+.makro__word {
+  display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+  font-size: 1.05rem; font-weight: 500; letter-spacing: 0.06em; color: var(--mk-hover);
+  transition: max-width 0.45s ease, opacity 0.3s ease, margin-left 0.45s ease;
+}
+.makro__tld { font-size: 0.78em; letter-spacing: 0.02em; color: var(--mk); }
+.makro:hover .makro__word, .makro:focus-visible .makro__word { max-width: 7.5rem; margin-left: 0.375rem; opacity: 1; }
+.makro:hover .makro__disc, .makro:focus-visible .makro__disc { fill: var(--mk-hover); transform: rotate(-12deg); }
+.makro:hover .makro__dot--lift { transform: translateY(-1.5px); }
+@media (hover: none) {
+  .makro__word { max-width: 7.5rem; margin-left: 0.375rem; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .makro__disc, .makro__dot, .makro__word { transition: none; }
+  .makro:hover .makro__disc, .makro:focus-visible .makro__disc, .makro:hover .makro__dot--lift { transform: none; }
+}
+
 /* Page building blocks */
-.page-head { display: grid; gap: var(--s2); margin-bottom: var(--s5); max-width: 44rem; }
+.page-head { display: grid; gap: var(--s2); margin-bottom: var(--s5); }
 .page-head p { color: var(--ink-muted); text-wrap: pretty; }
 .stack { display: grid; gap: var(--s4); min-width: 0; align-content: start; }
 .stack-lg { display: grid; gap: var(--s5); min-width: 0; align-content: start; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .row--end { align-items: flex-end; }
 .row > .field { flex: 1 1 10rem; }
-.prose { max-width: 42rem; display: grid; gap: var(--s6); }
-.prose section { display: grid; gap: var(--s3); }
+/* Text pages: sections as cards that fill the width, two per row when there is room. */
+.prose { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); align-items: start; }
+.prose section { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .prose p, .prose li { text-wrap: pretty; }
 .prose ol, .prose ul { padding-left: 1.35rem; display: grid; gap: var(--s2); }
 
@@ -58,18 +120,11 @@
 /* Two equal cards side by side when there is room (Mati / Oče). */
 .columns-2 { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); align-items: start; }
 
-/* Feature page: inputs left, sticky result right from 960 px. */
+/* Feature page: one column. Inputs use the full width, the result follows them, the explanation comes last. */
 .feature-page { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
 .feature { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
 .feature__below { display: grid; gap: var(--s4); }
-@media (min-width: 960px) {
-  .feature { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
-  .feature__result {
-    position: sticky; top: calc(var(--header-h) + var(--s4));
-    max-height: calc(100vh - var(--header-h) - 2 * var(--s4)); overflow-y: auto; border-radius: var(--radius-lg);
-    scrollbar-width: thin; scrollbar-color: var(--border-control) transparent;
-  }
-}
+.feature__result { scroll-margin-top: calc(var(--header-h) + var(--s4)); }
 
 /* Home */
 .home-cards { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }

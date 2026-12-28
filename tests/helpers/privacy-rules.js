@@ -11,7 +11,7 @@ import { lex } from './js-lexer.js';
 
 /* ---------- Pinned values: a change here is a change of the privacy promise ---------- */
 
-export const LINK_HOSTS = ['pisrs.si', 'gov.si', 'zzzs.si', 'uradni-list.si', 'csd-slovenije.si', 'durs.si', 'stat.si', 'github.com'];
+export const LINK_HOSTS = ['pisrs.si', 'gov.si', 'zzzs.si', 'uradni-list.si', 'csd-slovenije.si', 'durs.si', 'stat.si', 'github.com', 'makro.si'];
 
 const HTML_TAGS = [
   '<!DOCTYPE html>',

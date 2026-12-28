@@ -5,7 +5,6 @@ html, body { background: #fff; font-size: 10.5pt; }
 .site-main { padding: 0; max-width: none; }
 .site-footer { margin-top: 14pt; }
 .site-footer .wrap { padding: 8pt 0 0; }
-.feature__result { position: static; max-height: none; overflow: visible; }
 .feature { display: flex; flex-direction: column; gap: 14pt; }
 .feature__result { order: -1; }
 .card, .result, .accordion { break-inside: avoid; }

@@ -1,7 +1,7 @@
 /** Application shell: header, footer, hash router and the "Izbriši vse vnose" action. */
-import { APP_NAME, APP_TAGLINE, APP_UPDATED, APP_VERSION, REPO_URL } from './config.js';
+import { APP_NAME, APP_TAGLINE, APP_UPDATED, APP_VERSION, MAKER_URL, REPO_URL } from './config.js';
 import { RESET_EVENT, resetAll } from './state.js';
-import { clear, h } from './ui/dom.js';
+import { clear, h, outsideLink, svg } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { announce, button, externalLink, toast } from './ui/components.js';
 import { formatDate } from './ui/format.js';
@@ -53,9 +53,32 @@ function resetButton() {
   return btn;
 }
 
+/** The mark from assets/icons/favicon.svg; its dot is drawn in CSS. */
+function brandMark() {
+  return h('span', { class: 'brand__mark' }, svg('svg', {
+    viewBox: '0 0 32 32', width: 32, height: 32, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'aria-hidden': 'true', focusable: 'false',
+  }, svg('path', { d: 'M9 11h14M9 16h9M9 21h5' })));
+}
+
+/** Signature of the maker: the mark unfolds into the name under the pointer. Opens in a new tab. */
+function makerLink() {
+  const mark = svg('svg', { class: 'makro__mark', viewBox: '0 0 48 40', width: 36, height: 30, 'aria-hidden': 'true', focusable: 'false' },
+    svg('path', { class: 'makro__disc', d: 'M9 15a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z' }),
+    svg('path', { class: 'makro__m', d: 'M15.5 21.5V8.8l6.5 9 6.5-9v12.7', fill: 'none', 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+    svg('path', { class: 'makro__dot', d: 'M10.2 34.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z' }),
+    svg('path', { class: 'makro__dot makro__dot--lift', d: 'M16.6 33a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z' }),
+    svg('path', { class: 'makro__dot', d: 'M24.2 33.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z' }),
+    svg('path', { class: 'makro__dot makro__dot--lift', d: 'M32.3 31a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0z' }),
+    svg('path', { class: 'makro__dot', d: 'M39.6 25.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z' }));
+  return outsideLink(MAKER_URL, 'makro no-print', mark,
+    h('span', { class: 'makro__word' }, 'MAKRO', h('span', { class: 'makro__tld' }, '.si')),
+    h('span', { class: 'visually-hidden' }, ', izdelava strani (odpre se v novem zavihku)'));
+}
+
 function buildFrame() {
   const topbar = h('div', { class: 'wrap topbar' },
-    h('a', { class: 'brand', href: '#/' }, APP_NAME),
+    h('a', { class: 'brand', href: '#/' }, brandMark(),
+      h('span', { class: 'brand__text' }, h('span', { class: 'brand__name' }, APP_NAME), h('span', { class: 'brand__tagline' }, APP_TAGLINE))),
     h('nav', { class: 'site-nav', 'aria-label': 'Glavna navigacija' }, navLinks),
     resetButton());
   const strip = h('div', { class: 'trust-strip' }, h('div', { class: 'wrap' }, icon('lock', 16),
@@ -64,10 +87,12 @@ function buildFrame() {
   header.append(topbar, strip);
 
   footer.append(h('div', { class: 'wrap' },
-    h('p', { class: 'site-footer__privacy' }, icon('lock', 18), 'Vaših vnosov ne pošiljamo in ne shranjujemo.'),
-    h('p', null, 'Izračuni so informativni in niso pravni ali davčni nasvet. ', h('a', { href: '#/o-izracunih' }, 'O izračunih in omejitev odgovornosti')),
-    h('p', { class: 'site-footer__meta' }, h('span', null, `Različica ${APP_VERSION}, posodobljeno ${formatDate(APP_UPDATED)}`),
-      REPO_URL && externalLink({ label: 'Izvorna koda', url: REPO_URL }))));
+    h('div', { class: 'site-footer__text' },
+      h('p', { class: 'site-footer__privacy' }, icon('lock', 18), 'Vaših vnosov ne pošiljamo in ne shranjujemo.'),
+      h('p', null, 'Izračuni so informativni in niso pravni ali davčni nasvet. ', h('a', { href: '#/o-izracunih' }, 'O izračunih in omejitev odgovornosti')),
+      h('p', { class: 'site-footer__meta' }, h('span', null, `Različica ${APP_VERSION}, posodobljeno ${formatDate(APP_UPDATED)}`),
+        REPO_URL && externalLink({ label: 'Izvorna koda', url: REPO_URL }))),
+    makerLink()));
 
   // Sticky offsets depend on how the header text wraps.
   const root = document.documentElement.style;

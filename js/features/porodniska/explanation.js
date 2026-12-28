@@ -15,7 +15,17 @@ export const whatToEnter = () => details({ summary: 'Kaj vpisati in česa ne?' }
   list('regresa za letni dopust,', `zimskega regresa (obvezni del znaša ${formatEUR(PARAMS.winterBonusExempt)} za leto 2026; morebitnega presežka ne štejemo, ker pravila niso jasna),`, 'povračil za prevoz in malico, dnevnic,', 'jubilejne nagrade, odpravnine in odškodnine,', 'bonitet, na primer službenega avta (razen če so po pogodbi del plače in so od njih plačani prispevki),', 'nadur nad zakonsko omejitvijo.'),
   h('p', null, 'Poslovno uspešnost, 13. plačo in božičnico vpišite samo v 3. koraku. Če jih vključuje znesek na plačilni listi, jih tu odštejte.'));
 
-export const howCalculated = () => details({},
+const sources = () => sourceList({ items: [
+    { label: 'Zakon o starševskem varstvu in družinskih prejemkih (ZSDP-1)', url: 'https://pisrs.si/pregledPredpisa?id=ZAKO6688', note: '43. člen: osnova; 44. člen: ista osnova za ves dopust; 46. in 47. člen: višina in omejitve; 60. člen: roki za vlogo.' },
+    { label: 'Pravice ob rojstvu otroka', url: 'https://www.gov.si/teme/pravice-ob-rojstvu-otroka/', note: 'Razlaga ministrstva s primerom, katere plače se upoštevajo.' },
+    { label: 'Pogosta vprašanja in odgovori, CSD Osrednja Slovenija vzhod', url: 'https://www.csd-slovenije.si/csd-osrednja-slovenija-vzhod/pogosta-vprasanja-in-odgovori/', note: 'Primeri, ki potrjujejo pravilo o mesecu izplačila.' },
+    { label: 'Pravilnik o podatkih o osnovi, sprememba iz decembra 2026', url: 'https://pisrs.si/api/uradni-list/objava/u20262526.pdf', note: 'Šifra 1151: plačilo za poslovno uspešnost.' },
+    { label: 'Materinski dopust, eUprava', url: 'https://e-uprava.gov.si/si/podrocja/druzina-otroci-zakonska-zveza/pravice-prejemki-druzine/materinski-dopust.html', note: 'Elektronska oddaja vloge.' },
+    { label: 'Zakon o pravici do zimskega regresa (ZPZR)', url: 'https://pisrs.si/api/datoteke/integracije/486867871', note: '5. člen: od zimskega regresa do polovice minimalne plače ni prispevkov.' },
+    { label: 'Olajšave in dohodninska lestvica za leto 2027', url: 'https://pisrs.si/pregledPredpisa?id=PRAV16451' },
+  ] });
+
+export const howCalculated = () => details({ aside: sources() },
   h('ol', null,
     h('li', null, 'Vlogo lahko oddate največ 60 dni pred predvidenim datumom poroda in najpozneje 28 dni pred njim, ko se začne materinski dopust.'),
     h('li', null, 'Osnova je povprečje 12 zaporednih mesecev. Zadnji med njimi je drugi mesec pred mesecem vloge. Šteje mesec, v katerem je bila plača izplačana. Pri vlogi januarja 2027 so to izplačila od decembra 2025 do novembra 2026.'),
@@ -26,13 +36,4 @@ export const howCalculated = () => details({},
   h('p', null, `Neto znesek je približek po pravilih za leto ${PARAMS.net.year}: odštejemo prispevke (${formatPercent(PARAMS.net.contributionRate, { decimals: 2 })}), obvezni zdravstveni prispevek (${formatEUR(PARAMS.net.healthContribution)}) in dohodnino s splošno olajšavo. Olajšave za otroke ne upoštevamo, z njo je neto višji.`),
   h('p', null, 'Skupna razlika za ves dopust je namenjena primerjavi mesecev. Dejansko izplačilo se obračuna po delovnih dneh.'),
   h('h3', null, 'Za koga izračun ne velja'),
-  h('p', null, 'Izračun je namenjen zaposlenim. Če ob začetku dopusta ne boste zavarovani, če ste samozaposleni ali če delate v tujini, veljajo drugačna pravila. Vprašajte CSD.'),
-  sourceList({ items: [
-    { label: 'Zakon o starševskem varstvu in družinskih prejemkih (ZSDP-1)', url: 'https://pisrs.si/pregledPredpisa?id=ZAKO6688', note: '43. člen: osnova; 44. člen: ista osnova za ves dopust; 46. in 47. člen: višina in omejitve; 60. člen: roki za vlogo.' },
-    { label: 'Pravice ob rojstvu otroka', url: 'https://www.gov.si/teme/pravice-ob-rojstvu-otroka/', note: 'Razlaga ministrstva s primerom, katere plače se upoštevajo.' },
-    { label: 'Pogosta vprašanja in odgovori, CSD Osrednja Slovenija vzhod', url: 'https://www.csd-slovenije.si/csd-osrednja-slovenija-vzhod/pogosta-vprasanja-in-odgovori/', note: 'Primeri, ki potrjujejo pravilo o mesecu izplačila.' },
-    { label: 'Pravilnik o podatkih o osnovi, sprememba iz decembra 2026', url: 'https://pisrs.si/api/uradni-list/objava/u20262526.pdf', note: 'Šifra 1151: plačilo za poslovno uspešnost.' },
-    { label: 'Materinski dopust, eUprava', url: 'https://e-uprava.gov.si/si/podrocja/druzina-otroci-zakonska-zveza/pravice-prejemki-druzine/materinski-dopust.html', note: 'Elektronska oddaja vloge.' },
-    { label: 'Zakon o pravici do zimskega regresa (ZPZR)', url: 'https://pisrs.si/api/datoteke/integracije/486867871', note: '5. člen: od zimskega regresa do polovice minimalne plače ni prispevkov.' },
-    { label: 'Olajšave in dohodninska lestvica za leto 2027', url: 'https://pisrs.si/pregledPredpisa?id=PRAV16451' },
-  ] }));
+  h('p', null, 'Izračun je namenjen zaposlenim. Če ob začetku dopusta ne boste zavarovani, če ste samozaposleni ali če delate v tujini, veljajo drugačna pravila. Vprašajte CSD.'));

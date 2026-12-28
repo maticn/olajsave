@@ -170,7 +170,12 @@
 .accordion summary:hover { color: var(--primary); }
 .accordion summary svg { transition: transform 0.15s; color: var(--ink-muted); }
 .accordion[open] summary svg { transform: rotate(180deg); }
-.accordion__body { display: grid; gap: var(--s3); padding: 0 var(--s4) var(--s4); max-width: 46rem; }
+.accordion__body { display: grid; gap: var(--s3); padding: 0 var(--s4) var(--s4); }
+.accordion__main, .accordion__aside { display: grid; gap: var(--s3); min-width: 0; align-content: start; }
+/* With an aside (sources) the body fills the frame in two columns when there is room. */
+@media (min-width: 960px) {
+  .accordion__body--split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+}
 .accordion__body ul, .accordion__body ol { padding-left: 1.25rem; display: grid; gap: var(--s1); }
 
 /* Source list */

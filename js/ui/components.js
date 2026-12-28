@@ -264,12 +264,11 @@ export function externalLink({ label, url }) {
 /* ---------- Structure ---------- */
 
 /**
- * Two-column feature page: inputs, sticky result, and full-width content below (explanation, sources).
- * On phones the order is inputs, result, below. On paper the result comes first.
+ * Feature page in one column: inputs across the full width, then the result, then the explanation and sources.
+ * On paper the result comes first.
  * @param {{inputs: Node|Node[], result: Node|Node[], below?: Node|Node[]}} o
  */
 export function featureLayout({ inputs, result, below }) {
-  // `below` sits outside the grid: a sticky grid item is confined by the whole grid, so it would slide over a later row.
   return h('div', { class: 'feature-page' },
     h('div', { class: 'feature' },
       h('div', { class: 'feature__inputs stack' }, inputs),
@@ -298,11 +297,12 @@ export function card({ title, description, level = 2, actions } = {}, ...childre
   return h('section', { class: 'card' }, title && sectionHeader({ title, description, level, actions }), children);
 }
 
-/** Collapsible explanation. Opened automatically for printing. @param {{summary: string, open?: boolean}} o @param {...(Node|string)} children */
-export function details({ summary = 'Kako smo to izračunali?', open = false } = {}, ...children) {
-  return h('details', { class: 'accordion', open },
-    h('summary', null, h('span', null, summary), icon('chevronDown')),
-    h('div', { class: 'accordion__body' }, children));
+/** Collapsible explanation. Opened automatically for printing. `aside` (sources) gets its own column when there is room. @param {{summary: string, open?: boolean, aside?: Node}} o @param {...(Node|string)} children */
+export function details({ summary = 'Kako smo to izračunali?', open = false, aside } = {}, ...children) {
+  const body = aside
+    ? h('div', { class: 'accordion__body accordion__body--split' }, h('div', { class: 'accordion__main' }, children), h('div', { class: 'accordion__aside' }, aside))
+    : h('div', { class: 'accordion__body' }, children);
+  return h('details', { class: 'accordion', open }, h('summary', null, h('span', null, summary), icon('chevronDown')), body);
 }
 
 /* ---------- Messages ---------- */
