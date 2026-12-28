@@ -281,20 +281,26 @@ export function pageHeader({ title, description }) {
   return h('div', { class: 'page-head' }, h('h1', { tabindex: '-1' }, title), description && h('p', null, description));
 }
 
-/** @param {{title: string, description?: string, level?: 2|3|4, actions?: Node|Node[]}} o */
-export function sectionHeader({ title, description, level = 2, actions }) {
-  return h('div', { class: 'section-header' },
-    h('div', { class: 'section-header__text' }, h(`h${level}`, null, title), description && h('p', null, description)),
+/**
+ * `step` numbers a step of a calculator; the heading then reads "1. Naslov".
+ * @param {{title: string, description?: string, level?: 2|3|4, step?: number, actions?: Node|Node[]}} o
+ */
+export function sectionHeader({ title, description, level = 2, step, actions }) {
+  const heading = step
+    ? h(`h${level}`, null, h('span', { class: 'step' }, String(step)), h('span', null, h('span', { class: 'visually-hidden' }, '. '), title))
+    : h(`h${level}`, null, title);
+  return h('div', { class: `section-header${step ? ' section-header--step' : ''}` },
+    h('div', { class: 'section-header__text' }, heading, description && h('p', null, description)),
     actions && h('div', { class: 'row' }, actions));
 }
 
 /**
  * Bordered group of related inputs or content.
- * @param {{title?: string, description?: string, level?: 2|3|4, actions?: Node|Node[]}} [o]
+ * @param {{title?: string, description?: string, level?: 2|3|4, step?: number, actions?: Node|Node[]}} [o]
  * @param {...Node} children
  */
-export function card({ title, description, level = 2, actions } = {}, ...children) {
-  return h('section', { class: 'card' }, title && sectionHeader({ title, description, level, actions }), children);
+export function card({ title, description, level = 2, step, actions } = {}, ...children) {
+  return h('section', { class: 'card' }, title && sectionHeader({ title, description, level, step, actions }), children);
 }
 
 /** Collapsible explanation. Opened automatically for printing. `aside` (sources) gets its own column when there is room. @param {{summary: string, open?: boolean, aside?: Node}} o @param {...(Node|string)} children */
@@ -462,7 +468,9 @@ export function dataTransfer({ kind, getData, applyData, maxVersion }) {
  */
 export function resultPanel({ answer, figure, example }, ...children) {
   return h('div', { class: 'result' },
-    h('div', { class: 'result__head' }, example && badge({ label: 'Primer', tone: 'example' }), h('h2', { class: 'result__answer' }, answer), figure),
+    h('div', { class: 'result__head' },
+      h('p', { class: 'result__eyebrow' }, 'Rezultat', example && badge({ label: 'Primer', tone: 'example' })),
+      h('h2', { class: 'result__answer' }, answer), figure),
     children);
 }
 

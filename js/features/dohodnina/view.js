@@ -1,7 +1,7 @@
 /** "Olajšava za otroke": which parent should claim which child, and for which months. */
 import { h, render } from '../../ui/dom.js';
 import { createStore } from '../../state.js';
-import { announce, card, dataTransfer, emptyState, featureLayout, pageHeader, segmented } from '../../ui/components.js';
+import { announce, card, dataTransfer, emptyState, featureLayout, pageHeader, sectionHeader, segmented } from '../../ui/components.js';
 import { optimise } from '../../calc/dohodnina.js';
 import { TAX_YEARS } from '../../calc/dohodnina-params.js';
 import { PARENTS, initialState, isStarted, readState } from './model.js';
@@ -31,7 +31,7 @@ export function mount(root) {
     parents = PARENTS.map((who) => parentCard({ who, store }));
     const children = childrenCard({ store });
     render(entry,
-      card({ title: '1. Za katero leto?' }, segmented({
+      card({ step: 1, title: 'Za katero leto?' }, segmented({
         label: 'Leto, za katero se odmerja dohodnina', value: String(store.get().year),
         hint: 'Za leto 2026 oddate vlogo do 15. 2. 2027. Leto 2027 je namenjeno načrtovanju.',
         options: TAX_YEARS.map((y) => ({ value: String(y), label: String(y) })),
@@ -41,7 +41,7 @@ export function mount(root) {
           children.refresh();
         },
       })),
-      h('h2', null, '2. Dohodki staršev'),
+      sectionHeader({ step: 2, title: 'Dohodki staršev' }),
       h('div', { class: 'columns-2' }, parents.map((p) => p.node)),
       children.node);
   }

@@ -116,7 +116,7 @@ export function childrenCard({ store }) {
     addButton.disabled = children.length >= MAX_CHILDREN;
   }
 
-  const node = card({ title: '3. Otroci', description: 'Vpišite vse otroke, ki jih vzdržujeta. Vrstni red vpisa ni pomemben.' }, list, h('div', null, addButton));
+  const node = card({ step: 3, title: 'Otroci', description: 'Vpišite vse otroke, ki jih vzdržujeta. Vrstni red vpisa ni pomemben.' }, list, h('div', null, addButton));
   refresh();
   return { node, refresh };
 }

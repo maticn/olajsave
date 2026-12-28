@@ -293,14 +293,14 @@ export function mount(root) {
     pageHeader({ title: 'Porodniška: kdaj oddati vlogo', description: 'Višina nadomestila je odvisna od meseca, v katerem oddate prvo vlogo. Vpišite svoje plače in pokazali vam bomo najugodnejši mesec.' }),
     featureLayout({
       inputs: [
-        card({ title: '1. Kdaj pričakujete otroka?' }, dueDateInput, windowInfo),
-        card({ title: '2. Bruto plače po mesecih', description: 'Vpišite plačo BREZ poslovne uspešnosti in 13. plače. Ti dve vpišite samo v 3. korak, sicer bosta šteti dvakrat.' },
+        card({ step: 1, title: 'Kdaj pričakujete otroka?' }, dueDateInput, windowInfo),
+        card({ step: 2, title: 'Bruto plače po mesecih', description: 'Vpišite plačo BREZ poslovne uspešnosti in 13. plače. Ti dve vpišite samo v 3. korak, sicer bosta šteti dvakrat.' },
           payTimingInput,
           whatToEnter(), monthsNote, fillRow, monthGrid, privacyNote()),
-        card({ title: '3. Poslovna uspešnost, 13. plača, božičnica', description: 'Vpišite jih samo tukaj, ne v zneske iz 2. koraka. Dodajte tudi pričakovana izplačila. Če sta med meseci dva decembra, vpišite obe decembrski izplačili.' },
+        card({ step: 3, title: 'Poslovna uspešnost, 13. plača, božičnica', description: 'Vpišite jih samo tukaj, ne v zneske iz 2. koraka. Dodajte tudi pričakovana izplačila. Če sta med meseci dva decembra, vpišite obe decembrski izplačili.' },
           h('p', { class: 'small' }, 'Pravilnik med podatki o osnovi navaja »plačilo za poslovno uspešnost« (šifra 1151), zato tako izplačilo prištejemo. Izrecnega uradnega pojasnila, da šteje, nismo našli. Vpišite samo izplačila, ki jih je delodajalec obračunal pod to šifro. Obveznega zimskega regresa ne vpisujte, ker ni del osnove.'),
           bonusList, h('div', null, addBonus)),
-        card({ title: '4. Trajanje dopusta (neobvezno)', description: 'Vpliva samo na skupno razliko, ne na mesečni znesek. Upoštevamo še 105 dni materinskega dopusta.' }, leaveInput, customDays),
+        card({ step: 4, title: 'Trajanje dopusta (neobvezno)', description: 'Vpliva samo na skupno razliko, ne na mesečni znesek. Upoštevamo še 105 dni materinskega dopusta.' }, leaveInput, customDays),
         transfer,
       ],
       result,

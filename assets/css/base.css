@@ -19,8 +19,8 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
 fieldset { border: 0; min-width: 0; }
 legend { padding: 0; }
 h1, h2, h3, h4 { line-height: 1.25; font-weight: 650; text-wrap: balance; }
-h1 { font-size: var(--text-2xl); letter-spacing: -0.02em; line-height: 1.18; }
-h2 { font-size: var(--text-xl); letter-spacing: -0.012em; }
+h1 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.028em; line-height: 1.12; }
+h2 { font-size: var(--text-xl); letter-spacing: -0.016em; }
 h3 { font-size: var(--text-lg); letter-spacing: -0.006em; }
 h4 { font-size: var(--text-md); }
 a { color: var(--primary); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }

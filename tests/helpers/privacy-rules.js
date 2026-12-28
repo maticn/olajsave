@@ -23,7 +23,7 @@ const HTML_TAGS = [
   '<meta name="google" content="notranslate">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   '<meta name="color-scheme" content="light dark">',
-  '<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">',
+  '<meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">',
   '<meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)">',
   /^<meta name="description" content="[^"<>]*">$/,
   '<title>',
