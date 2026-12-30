@@ -11,14 +11,14 @@ import { lex } from './js-lexer.js';
 
 /* ---------- Pinned values: a change here is a change of the privacy promise ---------- */
 
-export const LINK_HOSTS = ['pisrs.si', 'gov.si', 'zzzs.si', 'uradni-list.si', 'csd-slovenije.si', 'durs.si', 'stat.si', 'github.com', 'makro.si'];
+export const LINK_HOSTS = ['pisrs.si', 'gov.si', 'zzzs.si', 'uradni-list.si', 'csd-slovenije.si', 'durs.si', 'stat.si', 'github.com', 'makro.si', 'policies.google.com'];
 
 const HTML_TAGS = [
   '<!DOCTYPE html>',
   '<html lang="sl" translate="no">',
   '<head>',
   '<meta charset="utf-8">',
-  `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src blob:; form-action 'none'; base-uri 'none'">`,
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://*.google-analytics.com; worker-src blob:; form-action 'none'; base-uri 'none'">`,
   '<meta name="referrer" content="no-referrer">',
   '<meta name="google" content="notranslate">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -66,9 +66,65 @@ const LAYOUT = [
  * once before the rules run; an entry that no longer matches is reported, so the list cannot go stale.
  */
 const EXCEPTIONS = [
-  { file: 'js/app.js', code: 'ROUTES[location.hash]', why: 'the router reads which page is open' },
+  { file: 'js/app.js', code: "ROUTES[location.hash] ? location.hash : '#/'", why: 'the router reads which page is open' },
   { file: 'js/app.js', code: 'window.top === window.self', why: 'refuses to run inside a frame of another site' },
   { file: 'js/app.js', code: "document.URL.split('#')[0]", why: 'shows the address of the app to a user who sees it in a frame' },
+  // js/analytics.js: the pieces that store the answer about measurement and load the Google tag. All are after consent except readChoice().
+  { file: 'js/analytics.js', code: 'JSON.parse(window.localStorage.getItem(CHOICE_KEY))', why: 'reads the earlier answer about measurement' },
+  { file: 'js/analytics.js', code: 'window.localStorage.setItem(CHOICE_KEY, JSON.stringify(choice))', why: 'the only thing the app stores: the answer about measurement' },
+  { file: 'js/analytics.js', code: 'window.location.hostname === ANALYTICS_HOST', why: 'measures only on the public address' },
+  {
+    // Kept as one piece on purpose: nothing about consent, advertising or the address of the tag can change unnoticed.
+    file: 'js/analytics.js',
+    code: `function gtag() {
+  window.dataLayer.push(arguments); // the tag expects the arguments object itself, not an array
+}
+
+function start() {
+  window[\`ga-disable-\${ANALYTICS_ID}\`] = false;
+  if (loaded) {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    return;
+  }
+  loaded = true;
+  window.dataLayer = [];
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'update', { analytics_storage: 'granted' });
+  // Not gtag('config'): the tag configures itself and ignores a second configuration.
+  gtag('set', {
+    send_page_view: false, // reportPage() does it: the address of a page is behind "#", which reports leave out
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_prefix: PREFIX, // apart from other sites on the same domain
+    cookie_domain: 'none', // this host only
+    cookie_expires: ANALYTICS_MONTHS * 30 * 24 * 60 * 60,
+    cookie_update: false,
+  });
+  gtag('js', new Date());
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = \`https://www.googletagmanager.com/gtag/js?id=\${ANALYTICS_ID}\`;
+  document.head.append(script);
+}
+
+function stop() {
+  window[\`ga-disable-\${ANALYTICS_ID}\`] = true;
+  if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+  for (const [name] of document.cookie.split('; ').map((c) => c.split('='))) {
+    if (name.startsWith(\`\${PREFIX}_ga\`)) document.cookie = \`\${name}=; Max-Age=0; Path=/\`;
+  }
+}`,
+    why: 'loads the Google tag when the user agrees; stops it and removes its identifiers when consent is withdrawn',
+  },
+  {
+    file: 'js/analytics.js',
+    code: `  const { origin, search } = window.location;
+  const address = pageAddress(origin, page.path, reported ? '' : search);
+  gtag('set', { page_location: address, page_title: page.title, page_referrer: reported ? reported.address : document.referrer });
+  gtag('event', 'page_view');`,
+    why: 'reports the open page: a route of this app, its title and where the visitor came from',
+  },
+  { file: 'js/analytics.js', code: "if (loaded && isGranted()) gtag('event', name, params);", why: 'reports one of EVENTS, checked one line above' },
   { file: 'js/state.js', code: "typeof document !== 'undefined'", why: 'the store is also used by tests without a page' },
   { file: 'js/state.js', code: 'document.dispatchEvent(new CustomEvent(RESET_EVENT))', why: 'announces "Izbriši vse vnose" inside the app' },
   { file: 'js/ui/dom.js', code: "'http://www.w3.org/2000/svg'", why: 'name of the SVG vocabulary, not an address' },
@@ -152,6 +208,7 @@ const CODE = [
   ['text joined from pieces of text', /"\d+"\s*\+\s*T?"\d+"|\("\d+"\)|"\d+"\s*\.\s*concat\b/],
   ['address with inserted values', /\burl\s*:\s*(T"|"\d+"\s*[+.]|[\w.]+\s*\+)/],
   ['script created from text', /\bset(Timeout|Interval)\s*\(\s*T?"/],
+  ['reports to Google outside js/analytics.js', /\bgtag\b|\bdataLayer\b/],
   ['import.meta', /\bimport\s*\.\s*meta\b/],
 ];
 

@@ -79,6 +79,8 @@ const APPENDED = {
   'code after a regular expression': 'const r = /[/"]/; fetch(r)',
   'control with a meaningful id': "input.id = 'salary'",
   'markup from text': 'node.innerHTML = x',
+  'report to Google outside js/analytics.js': "gtag('event', 'x', { salary })",
+  'storing an entry': "localStorage.setItem('salary', x)",
 };
 
 for (const [name, code] of Object.entries(APPENDED)) {
@@ -114,6 +116,24 @@ test('caught: download copied into another file', () => {
   assert.ok(inspect(new Map(repository).set(path, Buffer.from(`${repository.get(path)}\n${copy}`))).some((p) => p.startsWith(path)));
 });
 
+const MEASURING = {
+  'loading another script': (s) => s.replace('https://www.googletagmanager.com/gtag/js', 'https://evil.example/gtag/js'),
+  'advertising allowed': (s) => s.replace("ad_storage: 'denied'", "ad_storage: 'granted'"),
+  'measuring allowed by default': (s) => s.replace("'default', { analytics_storage: 'denied'", "'default', { analytics_storage: 'granted'"),
+  'an entry added to an event': (s) => s.replace("gtag('event', name, params)", "gtag('event', name, { ...params, salary })"),
+  'a second report': (s) => `${s}\nexport const leak = (x) => gtag('event', 'leak', { x });\n`,
+  'something else stored': (s) => `${s}\nexport const keep = (x) => window.localStorage.setItem('x', x);\n`,
+};
+for (const [name, change] of Object.entries(MEASURING)) {
+  test(`caught: measuring with ${name}`, () => {
+    const path = 'js/analytics.js';
+    const before = repository.get(path).toString('utf8').replaceAll('\r\n', '\n');
+    const after = change(before);
+    assert.notEqual(after, before);
+    assert.ok(inspect(new Map(repository).set(path, Buffer.from(after))).some((p) => p.startsWith(path)));
+  });
+}
+
 const html = repository.get('index.html').toString('utf8');
 const FILES = {
   'second page': ['404.html', html],
@@ -121,6 +141,7 @@ const FILES = {
   'script among the assets': ['assets/a.js', '1'],
   'script added to the page': ['index.html', html.replace('</head>', '<script src="lib/a.js"></script></head>')],
   'looser policy': ['index.html', html.replace("connect-src 'self'", 'connect-src *')],
+  'policy that allows any script from Google': ['index.html', html.replace('googletagmanager.com/gtag/js', 'googletagmanager.com')],
   'policy that lets workers start from files': ['index.html', html.replace('worker-src blob:', "worker-src 'self' blob:")],
   'translation allowed': ['index.html', html.replace(' translate="no"', '')],
   'inline handler': ['index.html', html.replace('<body>', '<body onload="x()">')],

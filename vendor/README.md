@@ -1,6 +1,6 @@
 # Third-party files
 
-Unmodified copies of published packages, served from this site so that the browser never contacts another server.
+Unmodified copies of published packages, served from this site so that the browser does not contact another server for them.
 They load only when a user picks a file in the "olajšava pri dohodnini" section.
 
 To verify a file, download the package from npm (`npm pack <package>@<version>`) and compare SHA-256 checksums:

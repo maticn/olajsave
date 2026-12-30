@@ -2,9 +2,10 @@
 <html lang="sl" translate="no">
 <head>
   <meta charset="utf-8">
-  <!-- The browser may load and contact only the files of this very site. Workers may start only from blob: addresses,
+  <!-- The browser may load and contact only the files of this very site. The one exception is Google Analytics,
+       which js/analytics.js starts only when the user agrees. Workers may start only from blob: addresses,
        because those inherit this policy; a worker started from a file would have none. Checked by tests/privacy.test.js. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src blob:; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://*.google-analytics.com; worker-src blob:; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <!-- Automatic translation would send the page text, results included, to the translation provider. -->
   <meta name="google" content="notranslate">
@@ -12,7 +13,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Kdo naj uveljavlja olajšavo za otroke in kdaj vložiti vlogo za porodniško. Izračun poteka v vašem brskalniku, podatki ga ne zapustijo.">
+  <meta name="description" content="Kdo naj uveljavlja olajšavo za otroke in kdaj vložiti vlogo za porodniško. Izračun poteka v vašem brskalniku, vaši vnosi ga ne zapustijo.">
   <title>Olajšave – izračuni za starše</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

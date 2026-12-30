@@ -1,6 +1,7 @@
 /** "Olajšava za otroke": which parent should claim which child, and for which months. */
 import { h, render } from '../../ui/dom.js';
 import { createStore } from '../../state.js';
+import { trackOnce } from '../../analytics.js';
 import { announce, card, dataTransfer, emptyState, featureLayout, pageHeader, sectionHeader, segmented } from '../../ui/components.js';
 import { optimise } from '../../calc/dohodnina.js';
 import { TAX_YEARS } from '../../calc/dohodnina-params.js';
@@ -80,6 +81,7 @@ export function mount(root) {
     render(result, resultView({ result: r, input, details, children: state.children, leftOut }));
     explanation.update(r);
     say(answerText(r, state.children));
+    trackOnce('calculator_result', { calculator: 'dohodnina' });
   }
 
   function update() {
@@ -88,6 +90,7 @@ export function mount(root) {
     parents.forEach((p) => p.renderSums());
     const state = store.get();
     const read = readState(state);
+    if (isStarted(state)) trackOnce('calculator_start', { calculator: 'dohodnina' });
     const placeholder = (options) => {
       explanation.update(null);
       render(result, emptyState(options));

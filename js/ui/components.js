@@ -15,6 +15,7 @@
 import { h, outsideLink, render } from './dom.js';
 import { downloadJson, envelope, openEnvelope, readJsonFile } from './data-file.js';
 import { icon } from './icons.js';
+import { track } from '../analytics.js';
 import { formatNumber, parseAmount } from './format.js';
 
 let counter = 0;
@@ -399,6 +400,7 @@ export function dataTransfer({ kind, getData, applyData, maxVersion }) {
     const entries = getData();
     if (!entries) return say({ problem: 'Ni še ničesar za izvoz. Najprej vpišite podatke.' });
     downloadJson(entries.filename, envelope(kind, entries.version, entries.data));
+    track('entries_export', { calculator: kind });
     say({ ok: 'Datoteko smo predali brskalniku. Običajno jo najdete v mapi »Prenosi«.' });
   }
 
@@ -415,6 +417,7 @@ export function dataTransfer({ kind, getData, applyData, maxVersion }) {
       input.focus();
       return;
     }
+    track('entries_import', { calculator: kind });
     say({ ok: 'Vnosi so uvoženi. Preverite jih.' });
     toast('Vnosi so uvoženi.');
     // The feature may have rebuilt the page, this card included.

@@ -5,6 +5,8 @@ import { clear, h, outsideLink, svg } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { announce, button, externalLink, toast } from './ui/components.js';
 import { formatDate } from './ui/format.js';
+import { initAnalytics, pageOpened, track } from './analytics.js';
+import { consentBar } from './ui/consent.js';
 // Everything is imported up front so that the app keeps working after going offline.
 import * as home from './pages/home.js';
 import * as privacy from './pages/privacy.js';
@@ -82,7 +84,7 @@ function buildFrame() {
     h('nav', { class: 'site-nav', 'aria-label': 'Glavna navigacija' }, navLinks),
     resetButton());
   const strip = h('div', { class: 'trust-strip' }, h('div', { class: 'wrap' }, icon('lock', 16),
-    h('p', null, h('strong', null, 'Vaši podatki ostanejo v brskalniku.'), ' Vaših vnosov ne pošiljamo in ne shranjujemo. ',
+    h('p', null, h('strong', null, 'Vaši vnosi ostanejo v brskalniku.'), ' Ne pošiljamo in ne shranjujemo jih. ',
       h('a', { href: '#/zasebnost' }, 'Kako lahko to preverim?'))));
   header.append(topbar, strip);
 
@@ -91,8 +93,10 @@ function buildFrame() {
       h('p', { class: 'site-footer__privacy' }, icon('lock', 18), 'Vaših vnosov ne pošiljamo in ne shranjujemo.'),
       h('p', null, 'Izračuni so informativni in niso pravni ali davčni nasvet. ', h('a', { href: '#/o-izracunih' }, 'O izračunih in omejitev odgovornosti')),
       h('p', { class: 'site-footer__meta' }, h('span', null, `Različica ${APP_VERSION}, posodobljeno ${formatDate(APP_UPDATED)}`),
+        h('a', { href: '#/zasebnost' }, 'Zasebnost in piškotki'),
         REPO_URL && externalLink({ label: 'Izvorna koda', url: REPO_URL }))),
     makerLink()));
+  footer.after(consentBar());
 
   // Sticky offsets depend on how the header text wraps.
   const root = document.documentElement.style;
@@ -106,11 +110,13 @@ function buildFrame() {
 /* ---------- Router ---------- */
 
 function show({ focus }) {
-  const route = ROUTES[location.hash] ?? ROUTES['#/'];
+  const address = ROUTES[location.hash] ? location.hash : '#/';
+  const route = ROUTES[address];
   unmount?.();
   clear(main);
   unmount = route.page.mount(main) ?? null;
   document.title = route.title ? `${route.title} – ${APP_NAME}` : `${APP_NAME} – ${APP_TAGLINE}`;
+  pageOpened(address.slice(1), document.title);
   for (const link of navLinks) {
     if (ROUTES[link.getAttribute('href')] === route) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -124,6 +130,7 @@ function show({ focus }) {
 /* ---------- Start ---------- */
 
 function start() {
+  initAnalytics();
   buildFrame();
   show({ focus: false });
   window.addEventListener('hashchange', () => show({ focus: true }));
@@ -144,6 +151,7 @@ function start() {
   // Explanations are printed even when collapsed on screen.
   let openedForPrint = [];
   window.addEventListener('beforeprint', () => {
+    track('page_print');
     openedForPrint = [...document.querySelectorAll('details:not([open])')];
     openedForPrint.forEach((d) => { d.open = true; });
   });

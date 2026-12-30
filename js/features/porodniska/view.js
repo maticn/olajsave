@@ -2,6 +2,7 @@
 import { h, render } from '../../ui/dom.js';
 import { formatDate, formatEUR, plural } from '../../ui/format.js';
 import { createStore } from '../../state.js';
+import { trackOnce } from '../../analytics.js';
 import {
   announce, button, card, dataTransfer, dateInput, emptyState, featureLayout, moneyInput, notice, numberStepper, pageHeader, privacyNote,
   segmented, selectInput,
@@ -242,6 +243,7 @@ export function mount(root) {
       renderMonths();
       renderBonuses();
     }
+    if (hasEntries(store.get())) trackOnce('calculator_start', { calculator: 'porodniska' });
     const dueDate = usableDueDate();
     if (!dueDate) return render(result, emptyState({ icon: 'calendar', title: 'Tu bo vaš rezultat', text: 'Vpišite predvideni datum poroda in bruto zneske po mesecih.' }));
     const { amounts, bonuses, leave, customDays: days, payTiming } = store.get();
@@ -256,6 +258,7 @@ export function mount(root) {
       }));
     }
     render(result, resultView(r));
+    trackOnce('calculator_result', { calculator: 'porodniska' });
     announceTimer = setTimeout(() => announce(answerText(r)), 1200);
   }
 

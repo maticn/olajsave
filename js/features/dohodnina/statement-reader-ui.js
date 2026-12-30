@@ -2,6 +2,7 @@
 import { h, render } from '../../ui/dom.js';
 import { formatEUR } from '../../ui/format.js';
 import { announce, badge, button, checkbox, dropzone, moneyInput, notice } from '../../ui/components.js';
+import { track } from '../../analytics.js';
 import { groupOfCode, reviewRows, statementFromRows } from './model.js';
 
 const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -37,6 +38,7 @@ export function statementReader({ owner, getYear, onConfirm, load = loadReader }
   }
 
   function showProblem(title, text) {
+    track('statement_read', { outcome: 'failed' });
     zone.setProgress(null, '');
     render(review, notice({ tone: 'warning', title }, text));
     announce(`${title}. ${text}`);
@@ -68,6 +70,7 @@ export function statementReader({ owner, getYear, onConfirm, load = loadReader }
         showProblem('Zneskov nismo mogli prebrati', why || `Poskusite z ostrejšo sliko ali izvirnim PDF-jem. ${MANUAL}`);
         return;
       }
+      track('statement_read', { outcome: 'success' });
       zone.setProgress(null, '');
       // Only the amounts go on; the text of the document and the file are not kept.
       showReview({ year: result.year, totals: { ...result.totals }, notes: result.checks.map((c) => c.message), rows: reviewRows(result.rows, result.totals) });

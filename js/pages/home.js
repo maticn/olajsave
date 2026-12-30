@@ -53,10 +53,10 @@ export function mount(root) {
       })),
     h('section', { class: 'trust', 'aria-labelledby': 'trust-title' },
       h('div', { class: 'trust__head' },
-        h('h2', { id: 'trust-title' }, 'Vaši podatki ostanejo pri vas'),
+        h('h2', { id: 'trust-title' }, 'Vaši vnosi ostanejo pri vas'),
         h('p', null, h('a', { href: '#/zasebnost' }, 'Kako varujemo zasebnost in kako to preverite'))),
       h('ul', { class: 'facts' },
-        fact('server', 'Vnosov ne pošiljamo', 'Računa vaš brskalnik. Strežnika, ki bi sprejemal vaše podatke, ni.'),
+        fact('server', 'Vnosov ne pošiljamo', 'Računa vaš brskalnik. Strežnika, ki bi sprejemal vaše vnose, ni.'),
         fact('trash', 'Vnosov ne shranjujemo', 'Ko zavihek zaprete ali stran osvežite, vneseni podatki izginejo.'),
         fact('check', 'Lahko preverite sami', 'Ko se stran naloži, izklopite internet. Izračun deluje naprej. Branje izpiska enkrat zaženite, preden izklopite internet.')))));
 }
