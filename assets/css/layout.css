@@ -102,6 +102,8 @@
 .makro:hover .makro__word, .makro:focus-visible .makro__word { max-width: 7.5rem; margin-left: 0.375rem; opacity: 1; }
 .makro:hover .makro__disc, .makro:focus-visible .makro__disc { fill: var(--mk-hover); transform: rotate(-12deg); }
 .makro:hover .makro__dot--lift { transform: translateY(-1.5px); }
+/* On phones the signature wraps to its own line, so it is centred. On touch screens the name is always shown, so it wraps up to 790px. */
+@media (max-width: 719px), (hover: none) and (max-width: 790px) { .makro { margin-right: auto; } }
 @media (hover: none) {
   .makro__word { max-width: 7.5rem; margin-left: 0.375rem; opacity: 1; }
 }
